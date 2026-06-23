@@ -1,0 +1,68 @@
+# Myntra-inspired Storefront
+
+A Flask e-commerce demo with an editorial fashion-magazine design language.
+Built as a portfolio piece — not affiliated with Myntra Designs Pvt. Ltd.
+
+## What's inside
+
+- **Flask 3** backend with session-based auth, cart, and flash messaging
+- **Custom CSS** (no Bootstrap) with a full design-token system
+- **Responsive** at 1024 / 768 / 480 px breakpoints
+- **Pages:** home, category filter, product detail, login, signup, cart, profile, contact, 404
+- **Accessibility:** keyboard focus rings, semantic HTML, `prefers-reduced-motion` respected
+
+## Design system
+
+| Token       | Value                                           |
+| ----------- | ----------------------------------------------- |
+| Display     | Fraunces (variable serif)                       |
+| Body        | Inter                                           |
+| Paper       | `#FAFAF7` — warm off-white                      |
+| Ink         | `#0F0F12`                                       |
+| Accent      | `#FF3F6C` — Myntra signature pink-red           |
+| Radius      | `2px` (editorial near-zero)                     |
+| Type scale  | Fluid `clamp()` from 0.78rem → 5.6rem           |
+
+## Run it
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open <http://127.0.0.1:5000>.
+
+### Demo credentials
+- **Email:** `demo@myntra.com`
+- **Password:** `demo123`
+
+Or create your own via the signup page.
+
+## Project structure
+
+```
+myntra_clone/
+├── app.py                  Flask routes, mock data, auth, cart
+├── requirements.txt
+├── static/
+│   └── css/style.css       Design tokens + components + media queries
+└── templates/
+    ├── base.html           Header, footer, flash, fonts
+    ├── index.html          Hero + marquee + product grid + editorial band
+    ├── product.html        Detail page with size picker
+    ├── login.html          Split-layout auth
+    ├── signup.html         Split-layout auth
+    ├── cart.html           Bag + sticky summary
+    ├── profile.html        Account dashboard
+    ├── contact.html        Contact form + info blocks
+    └── 404.html
+```
+
+## Notes for reviewers
+
+- Product imagery is loaded from Unsplash via direct URLs — no images are committed.
+- Cart and session data live in Flask's signed-cookie session (swap for Redis in production).
+- `USERS` is an in-memory dict — replace with SQLAlchemy + a real password hash (`werkzeug.security.generate_password_hash`) before any real use.
+- The `SECRET_KEY` in `app.py` is a placeholder. In production, load from an env var.

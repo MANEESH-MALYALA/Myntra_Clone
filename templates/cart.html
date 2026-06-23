@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Your bag · Myntra{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="section-head" style="margin-top: 32px">
+    <div>
+      <div class="eyebrow">Step 1 of 3 · Bag</div>
+      <h1 class="section-title">Your bag, <em>{{ user_name.split()[0] if user_name else 'friend' }}</em>.</h1>
+    </div>
+    <div class="section-meta">{{ items|length }} item{{ '' if items|length == 1 else 's' }}</div>
+  </div>
+
+  {% if items %}
+  <div class="cart-shell">
+    <div class="cart-list">
+      {% for it in items %}
+      <article class="cart-item">
+        <div class="cart-item-media">
+          <img src="{{ it.image }}" alt="{{ it.brand }} {{ it.name }}">
+        </div>
+        <div class="cart-item-info">
+          <div class="brand">{{ it.brand }}</div>
+          <div class="name">{{ it.name }}</div>
+          <div class="opts">Size · M  ·  Sold by Myntra Logistics</div>
+          <form method="post" action="{{ url_for('cart_update', pid=it.id) }}" class="qty-control">
+            <button type="submit" name="qty" value="{{ it.qty - 1 }}" aria-label="Decrease">−</button>
+            <input type="text" name="qty_display" value="{{ it.qty }}" readonly aria-label="Quantity">
+            <button type="submit" name="qty" value="{{ it.qty + 1 }}" aria-label="Increase">+</button>
+          </form>
+        </div>
+        <div class="cart-item-right">
+          <div class="price-now">₹{{ '{:,}'.format(it.line_total) }}</div>
+          <div class="price-mrp" style="font-size: 12px">₹{{ '{:,}'.format(it.mrp * it.qty) }}</div>
+          <form method="post" action="{{ url_for('cart_remove', pid=it.id) }}">
+            <button class="remove" type="submit">Remove</button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <aside class="cart-summary">
+      <h3>Order summary</h3>
+      <div class="summary-row">
+        <span class="label">Subtotal</span>
+        <span class="value">₹{{ '{:,}'.format(subtotal) }}</span>
+      </div>
+      <div class="summary-row savings">
+        <span class="label">You saved</span>
+        <span class="value">− ₹{{ '{:,}'.format(savings) }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Shipping</span>
+        <span class="value">{% if shipping == 0 %}Free{% else %}₹{{ shipping }}{% endif %}</span>
+      </div>
+      {% if shipping > 0 %}
+      <p class="muted" style="font-size: 12px; margin-top: 4px">
+        Add ₹{{ 1499 - subtotal }} more for free shipping.
+      </p>
+      {% endif %}
+      <div class="summary-row total">
+        <span class="label">Total</span>
+        <span class="value">₹{{ '{:,}'.format(total) }}</span>
+      </div>
+
+      <form method="post" action="{{ url_for('checkout') }}" style="margin-top: 24px">
+        <button class="btn btn--accent btn--block" type="submit">Place order · ₹{{ '{:,}'.format(total) }}</button>
+      </form>
+      <a href="{{ url_for('index') }}" class="btn btn--ghost btn--block" style="margin-top: 12px">Continue shopping</a>
+    </aside>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Your bag is empty.</h2>
+    <p>Save things you love, and they'll appear here when you're ready to check out.</p>
+    <a href="{{ url_for('index') }}" class="btn">Start shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Contact · Myntra{% endblock %}
+
+{% block content %}
+<div class="container contact-grid">
+  <div class="contact-info">
+    <div class="eyebrow" style="margin-bottom: 24px">Get in touch</div>
+    <h1>We answer<br>in <em>under</em> 24 hours.</h1>
+    <p class="lede">
+      Order issue, sizing question, or a brand collaboration? Pick the right
+      lane below — we route everything to a real person at our Bengaluru office.
+    </p>
+
+    <div class="contact-blocks">
+      <div class="contact-block">
+        <span class="eyebrow">Customer care</span>
+        <p>
+          <a href="mailto:care@myntra.com">care@myntra.com</a><br>
+          1800 419 1500 · 24×7
+        </p>
+      </div>
+      <div class="contact-block">
+        <span class="eyebrow">Press</span>
+        <p>
+          <a href="mailto:press@myntra.com">press@myntra.com</a><br>
+          Monday – Friday
+        </p>
+      </div>
+      <div class="contact-block">
+        <span class="eyebrow">Brand partnerships</span>
+        <p>
+          <a href="mailto:partners@myntra.com">partners@myntra.com</a>
+        </p>
+      </div>
+      <div class="contact-block">
+        <span class="eyebrow">Office</span>
+        <p>
+          Buildings Alyssa, Begonia &amp; Clover<br>
+          Embassy Tech Village, Bengaluru 560103
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" class="contact-form" novalidate>
+    <h2>Send a message</h2>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required placeholder="Aanya Sharma">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" name="topic" placeholder="Order #, sizing, return…">
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required placeholder="Tell us what's going on."></textarea>
+    </div>
+
+    <button class="btn btn--block" type="submit">Send message</button>
+    <p class="muted" style="font-size: 12px; margin-top: 16px; text-align: center">
+      By sending, you agree to our privacy policy.
+    </p>
+  </form>
+</div>
+{% endblock %}

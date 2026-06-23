@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Myntra · {% if category %}{{ category }}{% else %}Made for India{% endif %}{% endblock %}
+
+{% block content %}
+
+{% if not category %}
+<section class="hero container">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow eyebrow">Spring · Summer Edit</div>
+      <h1 class="hero-title">
+        Wardrobes that<br>
+        <em>feel</em> like you.
+      </h1>
+      <p class="hero-sub">
+        Eleven thousand brands. One opinionated edit. From everyday cotton tees
+        to occasion-wear made by craftspeople in Banaras and Bagru — chosen so
+        you don't have to scroll forever.
+      </p>
+      <div class="hero-cta">
+        <a href="#new" class="btn">Shop the edit</a>
+        <a href="{{ url_for('category', name='Ethnic') }}" class="btn btn--ghost">Festive arrivals</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1000&q=80" alt="Editorial fashion portrait">
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Free shipping over ₹1,499</span>
+    <span>30-day returns</span>
+    <span>Verified Indian artisans</span>
+    <span>Cash on delivery</span>
+    <span>Free shipping over ₹1,499</span>
+    <span>30-day returns</span>
+    <span>Verified Indian artisans</span>
+    <span>Cash on delivery</span>
+  </div>
+</div>
+{% endif %}
+
+<section class="section container" id="new">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">{% if category %}Filter — {{ category }}{% else %}This Week's Drop{% endif %}</div>
+      <h2 class="section-title">
+        {% if category %}{{ category }} <em>Edit</em>{% else %}New arrivals, <em>handpicked</em>.{% endif %}
+      </h2>
+    </div>
+    <div class="section-meta">{{ products|length }} pieces · updated today</div>
+  </div>
+
+  {% if not category %}
+  <div class="cat-strip">
+    {% for c in categories %}
+      <a href="{{ url_for('category', name=c) }}" class="cat-pill">{{ c }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if products %}
+  <div class="product-grid">
+    {% for p in products %}
+      <a href="{{ url_for('product', pid=p.id) }}" class="card">
+        <div class="card-media">
+          <img src="{{ p.image }}" alt="{{ p.brand }} {{ p.name }}" loading="lazy">
+          {% if p.tag %}<span class="card-tag">{{ p.tag }}</span>{% endif %}
+          <span class="card-rating">{{ p.rating }} · {{ p.rating_count }}</span>
+          <div class="card-quick">
+            <form method="post" action="{{ url_for('cart_add', pid=p.id) }}" onclick="event.stopPropagation()">
+              <button class="btn btn--sm" type="submit">Add to bag</button>
+            </form>
+          </div>
+        </div>
+        <div class="card-brand">{{ p.brand }}</div>
+        <div class="card-name">{{ p.name }}</div>
+        <div class="card-price">
+          <span class="price-now">₹{{ '{:,}'.format(p.price) }}</span>
+          <span class="price-mrp">₹{{ '{:,}'.format(p.mrp) }}</span>
+          <span class="price-off">({{ p.discount }}% off)</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Nothing in this edit yet.</h2>
+      <p>Try another category from the navigation.</p>
+      <a href="{{ url_for('index') }}" class="btn">Back to all</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if not category %}
+<section class="editorial">
+  <div class="container editorial-inner">
+    <div>
+      <div class="eyebrow">The Insider</div>
+      <h2>Designed in Mumbai.<br>Made for Monday.</h2>
+      <p>
+        Our in-house labels — Roadster, HRX, Mast &amp; Harbour, Anouk — are built
+        around the way Indians actually live. Tested for monsoon, sized for real
+        bodies, priced without the markup of imported labels.
+      </p>
+      <a href="#" class="btn">Read the story</a>
+    </div>
+    <div class="editorial-stats">
+      <div>
+        <div class="stat-value">11K+</div>
+        <div class="stat-label">Brands</div>
+      </div>
+      <div>
+        <div class="stat-value">19K</div>
+        <div class="stat-label">Pincodes served</div>
+      </div>
+      <div>
+        <div class="stat-value">4.6<small style="font-size: .4em">/5</small></div>
+        <div class="stat-label">Avg. rating</div>
+      </div>
+      <div>
+        <div class="stat-value">30d</div>
+        <div class="stat-label">Free returns</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

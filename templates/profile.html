@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Account · {{ user_name }}{% endblock %}
+
+{% block content %}
+<div class="container profile-grid">
+  <aside class="profile-side">
+    <div class="profile-avatar">{{ user_name[:1] }}</div>
+    <h2>{{ user_name }}</h2>
+    <div class="email">{{ user_email }}</div>
+
+    <nav class="profile-nav" aria-label="Account">
+      <a href="{{ url_for('profile') }}">Overview</a>
+      <a href="{{ url_for('cart') }}">Bag ({{ cart_count }})</a>
+      <a href="#">Orders</a>
+      <a href="#">Addresses</a>
+      <a href="#">Saved cards</a>
+      <a href="#">Wishlist</a>
+      <a href="{{ url_for('contact') }}">Help &amp; support</a>
+      <a href="{{ url_for('logout') }}" style="color: var(--danger)">Sign out</a>
+    </nav>
+  </aside>
+
+  <div class="profile-main">
+    <div class="eyebrow">Account</div>
+    <h1>Hello, <em style="font-style: italic; color: var(--accent)">{{ user_name.split()[0] }}</em>.</h1>
+    <p class="lede">Here's a quick look at your activity. Tap any card for details.</p>
+
+    <div class="profile-cards">
+      <div class="profile-card">
+        <div class="value">{{ cart_count }}</div>
+        <div class="label">In your bag</div>
+      </div>
+      <div class="profile-card">
+        <div class="value">0</div>
+        <div class="label">Open orders</div>
+      </div>
+      <div class="profile-card">
+        <div class="value">3</div>
+        <div class="label">Wishlisted</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Recently <em>viewed</em></h2>
+    </div>
+    <p class="muted">Browse a few products and they'll show up here.</p>
+  </div>
+</div>
+{% endblock %}

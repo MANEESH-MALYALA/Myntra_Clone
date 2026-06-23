@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ product.brand }} · {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container pd">
+  <div class="pd-media">
+    <img src="{{ product.image }}" alt="{{ product.brand }} {{ product.name }}">
+  </div>
+
+  <div class="pd-info">
+    <div class="eyebrow">{{ product.category }}</div>
+    <h1 class="pd-brand">{{ product.brand }}</h1>
+    <p class="pd-name">{{ product.name }}</p>
+
+    <div class="pd-price">
+      <span class="price-now">₹{{ '{:,}'.format(product.price) }}</span>
+      <span class="price-mrp">MRP ₹{{ '{:,}'.format(product.mrp) }}</span>
+      <span class="price-off">{{ product.discount }}% off</span>
+    </div>
+    <div class="pd-tax">Inclusive of all taxes · Free shipping over ₹1,499</div>
+
+    <div class="size-block">
+      <span class="eyebrow">Select size</span>
+      <div class="size-list">
+        {% for s in ['XS','S','M','L','XL'] %}
+          <input type="radio" name="size" id="s-{{ s }}" {% if s == 'M' %}checked{% endif %}>
+          <label for="s-{{ s }}">{{ s }}</label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pd-actions">
+      <form method="post" action="{{ url_for('cart_add', pid=product.id) }}" style="flex:1">
+        <button class="btn btn--accent btn--block" type="submit">Add to bag</button>
+      </form>
+      <a href="#" class="btn btn--ghost">Wishlist</a>
+    </div>
+
+    <div class="pd-meta">
+      <div class="pd-meta-item"><strong>Delivery</strong>By Thu, 26 Jun</div>
+      <div class="pd-meta-item"><strong>Returns</strong>30-day, free pickup</div>
+      <div class="pd-meta-item"><strong>Rating</strong>★ {{ product.rating }} ({{ product.rating_count }} reviews)</div>
+    </div>
+  </div>
+</div>
+
+{% if related %}
+<section class="section container">
+  <div class="section-head">
+    <h2 class="section-title">You might also <em>like</em></h2>
+  </div>
+  <div class="product-grid">
+    {% for p in related %}
+      <a href="{{ url_for('product', pid=p.id) }}" class="card">
+        <div class="card-media">
+          <img src="{{ p.image }}" alt="{{ p.brand }} {{ p.name }}" loading="lazy">
+        </div>
+        <div class="card-brand">{{ p.brand }}</div>
+        <div class="card-name">{{ p.name }}</div>
+        <div class="card-price">
+          <span class="price-now">₹{{ '{:,}'.format(p.price) }}</span>
+          <span class="price-mrp">₹{{ '{:,}'.format(p.mrp) }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

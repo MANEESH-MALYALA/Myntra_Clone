@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Myntra{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-art">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80" alt="Fashion editorial">
+    <div class="auth-art-overlay">
+      <h3>Style that <em>knows</em><br>your name.</h3>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <form method="post" class="auth-form" novalidate>
+      <div class="eyebrow">Account</div>
+      <h1>Welcome back.</h1>
+      <p class="lede">Sign in to access your bag, wishlist and order history.</p>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="remember" checked> Keep me signed in on this device
+      </label>
+
+      <button class="btn btn--block" style="margin-top: 32px" type="submit">Sign in</button>
+
+      <div class="form-foot">
+        <span>New here? <a href="{{ url_for('signup') }}">Create account</a></span>
+        <a href="#">Forgot password</a>
+      </div>
+
+      <div class="demo-creds">
+        <strong>Demo credentials</strong>
+        Email <code>demo@myntra.com</code> · Password <code>demo123</code>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

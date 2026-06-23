@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not found · Myntra{% endblock %}
+
+{% block content %}
+<div class="container notfound">
+  <div class="number">4<em>0</em>4</div>
+  <h2>Out of stock.</h2>
+  <p class="muted">The page you're looking for isn't here. Try the home page or browse a category.</p>
+  <a href="{{ url_for('index') }}" class="btn" style="margin-top: 24px">Back to home</a>
+</div>
+{% endblock %}
