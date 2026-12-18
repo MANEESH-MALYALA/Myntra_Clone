@@ -1,7 +1,6 @@
-# Myntra-inspired Storefront
+# Flask Fashion Storefront Demo
 
-A Flask e-commerce demo with an editorial fashion-magazine design language.
-Built as a portfolio piece — not affiliated with Myntra Designs Pvt. Ltd.
+A personal educational Flask e-commerce demo, not affiliated with any real retailer. All catalog and checkout activity is illustrative. Do not enter real payment information or reuse real passwords.
 
 ## What's inside
 
@@ -19,7 +18,7 @@ Built as a portfolio piece — not affiliated with Myntra Designs Pvt. Ltd.
 | Body        | Inter                                           |
 | Paper       | `#FAFAF7` — warm off-white                      |
 | Ink         | `#0F0F12`                                       |
-| Accent      | `#FF3F6C` — Myntra signature pink-red           |
+| Accent      | `#FF3F6C` — pink-red accent           |
 | Radius      | `2px` (editorial near-zero)                     |
 | Type scale  | Fluid `clamp()` from 0.78rem → 5.6rem           |
 
@@ -64,5 +63,9 @@ myntra_clone/
 
 - Product imagery is loaded from Unsplash via direct URLs — no images are committed.
 - Cart and session data live in Flask's signed-cookie session (swap for Redis in production).
-- `USERS` is an in-memory dict — replace with SQLAlchemy + a real password hash (`werkzeug.security.generate_password_hash`) before any real use.
-- The `SECRET_KEY` in `app.py` is a placeholder. In production, load from an env var.
+- `USERS` is an in-memory dict with Werkzeug password hashing. A production system needs persistent storage, rate limiting, user verification and a proper authentication review.
+- The session signing key is read from `SECRET_KEY` or generated for local use. Use a durable secret and `SESSION_COOKIE_SECURE=1` behind HTTPS in production.
+
+## Security and testing
+
+POST forms use session CSRF tokens; passwords are hashed, login redirects are local-only, and logout requires POST. Contact and checkout are simulations. Run `python -m unittest discover -s tests -v` after installing Flask. No production deployment is claimed.
