@@ -31,6 +31,7 @@
 
     <div class="pd-actions">
       <form method="post" action="{{ url_for('cart_add', pid=product.id) }}" style="flex:1">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
         <button class="btn btn--accent btn--block" type="submit">Add to bag</button>
       </form>
       <a href="#" class="btn btn--ghost">Wishlist</a>

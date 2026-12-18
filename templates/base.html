@@ -33,7 +33,7 @@
     <div class="nav-utility">
       {% if user_email %}
         <a href="{{ url_for('profile') }}"><span>{{ user_name.split()[0] if user_name else 'Account' }}</span></a>
-        <a href="{{ url_for('logout') }}"><span>Sign out</span></a>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit"><span>Sign out</span></button></form>
       {% else %}
         <a href="{{ url_for('login') }}"><span>Sign in</span></a>
       {% endif %}

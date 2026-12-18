@@ -16,7 +16,7 @@
       <a href="#">Saved cards</a>
       <a href="#">Wishlist</a>
       <a href="{{ url_for('contact') }}">Help &amp; support</a>
-      <a href="{{ url_for('logout') }}" style="color: var(--danger)">Sign out</a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" style="color: var(--danger)">Sign out</button></form>
     </nav>
   </aside>
 

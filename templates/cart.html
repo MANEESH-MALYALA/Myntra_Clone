@@ -24,6 +24,7 @@
           <div class="name">{{ it.name }}</div>
           <div class="opts">Size · M  ·  Sold by Myntra Logistics</div>
           <form method="post" action="{{ url_for('cart_update', pid=it.id) }}" class="qty-control">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <button type="submit" name="qty" value="{{ it.qty - 1 }}" aria-label="Decrease">−</button>
             <input type="text" name="qty_display" value="{{ it.qty }}" readonly aria-label="Quantity">
             <button type="submit" name="qty" value="{{ it.qty + 1 }}" aria-label="Increase">+</button>
@@ -33,6 +34,7 @@
           <div class="price-now">₹{{ '{:,}'.format(it.line_total) }}</div>
           <div class="price-mrp" style="font-size: 12px">₹{{ '{:,}'.format(it.mrp * it.qty) }}</div>
           <form method="post" action="{{ url_for('cart_remove', pid=it.id) }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <button class="remove" type="submit">Remove</button>
           </form>
         </div>
@@ -65,6 +67,7 @@
       </div>
 
       <form method="post" action="{{ url_for('checkout') }}" style="margin-top: 24px">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
         <button class="btn btn--accent btn--block" type="submit">Place order · ₹{{ '{:,}'.format(total) }}</button>
       </form>
       <a href="{{ url_for('index') }}" class="btn btn--ghost btn--block" style="margin-top: 12px">Continue shopping</a>
