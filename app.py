@@ -3,21 +3,31 @@ Myntra-inspired Flask e-commerce demo.
 Educational/portfolio use only — not affiliated with Myntra Designs Pvt. Ltd.
 """
 
+import hmac
+import os
+import secrets
 from functools import wraps
+from urllib.parse import urlsplit
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask import (
     Flask, render_template, request, redirect,
     url_for, session, flash, abort,
 )
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "dev-key-replace-in-production-7f3a9c2e"
+app.config.update(
+    SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+)
 
 
 # ------------------------------------------------------------------ #
 # Mock data layer (swap for a real DB in production)
 # ------------------------------------------------------------------ #
 USERS = {
-    "demo@myntra.com": {"password": "demo123", "name": "Aanya Sharma"},
+    "demo@myntra.com": {"password_hash": generate_password_hash("demo123"), "name": "Aanya Sharma"},
 }
 
 PRODUCTS = [
@@ -101,6 +111,32 @@ CATEGORIES = ["Women", "Men", "Ethnic", "Footwear", "Accessories", "Beauty"]
 # ------------------------------------------------------------------ #
 # Helpers
 # ------------------------------------------------------------------ #
+def safe_path(target):
+    """Only allow local paths for post-login redirects."""
+    if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return None
+    parsed = urlsplit(target)
+    return target if not parsed.scheme and not parsed.netloc else None
+
+
+def csrf_token():
+    if "_csrf_token" not in session:
+        session["_csrf_token"] = secrets.token_hex(32)
+    return session["_csrf_token"]
+
+
+@app.before_request
+def verify_csrf():
+    if request.method == "POST":
+        expected = session.get("_csrf_token", "")
+        submitted = request.form.get("_csrf_token", "")
+        if not expected or not hmac.compare_digest(expected, submitted):
+            abort(400, description="Invalid form token.")
+
+
+app.jinja_env.globals["csrf_token"] = csrf_token
+
+
 def get_product(pid):
     return next((p for p in PRODUCTS if p["id"] == pid), None)
 
@@ -164,7 +200,7 @@ def contact():
             flash("All fields are required.", "error")
         else:
             # In production: persist to DB / send via SMTP.
-            flash("Message sent — we'll respond within 24 hours.", "success")
+            flash("Demo contact form validated; no message was sent.", "success")
             return redirect(url_for("contact"))
     return render_template("contact.html")
 
@@ -178,11 +214,12 @@ def login():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         record = USERS.get(email)
-        if record and record["password"] == password:
+        if record and check_password_hash(record["password_hash"], password):
+            session.clear()
             session["user"] = email
             session["name"] = record["name"]
             flash(f"Welcome back, {record['name'].split()[0]}.", "success")
-            return redirect(request.args.get("next") or url_for("index"))
+            return redirect(safe_path(request.args.get("next")) or url_for("index"))
         flash("Email or password is incorrect.", "error")
     return render_template("login.html")
 
@@ -197,10 +234,11 @@ def signup():
             flash("All fields are required.", "error")
         elif email in USERS:
             flash("An account with that email already exists.", "error")
-        elif len(password) < 6:
-            flash("Password must be at least 6 characters.", "error")
+        elif len(password) < 8:
+            flash("Password must be at least 8 characters.", "error")
         else:
-            USERS[email] = {"password": password, "name": name}
+            USERS[email] = {"password_hash": generate_password_hash(password), "name": name}
+            session.clear()
             session["user"] = email
             session["name"] = name
             flash("Account created.", "success")
@@ -208,7 +246,7 @@ def signup():
     return render_template("signup.html")
 
 
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
     flash("Signed out.", "info")
@@ -253,16 +291,18 @@ def cart_add(pid):
     if not get_product(pid):
         abort(404)
     cart = session.get("cart", {})
-    cart[str(pid)] = cart.get(str(pid), 0) + 1
+    cart[str(pid)] = min(cart.get(str(pid), 0) + 1, 10)
     session["cart"] = cart
     session.modified = True
     flash("Added to bag.", "success")
-    return redirect(request.referrer or url_for("index"))
+    return redirect(url_for("product", pid=pid))
 
 
 @app.route("/cart/update/<int:pid>", methods=["POST"])
 @login_required
 def cart_update(pid):
+    if not get_product(pid):
+        abort(404)
     try:
         qty = int(request.form.get("qty", 1))
     except ValueError:
@@ -292,7 +332,7 @@ def cart_remove(pid):
 @login_required
 def checkout():
     session.pop("cart", None)
-    flash("Order placed. A confirmation has been sent to your email.", "success")
+    flash("Demo checkout complete. No payment or email was sent.", "success")
     return redirect(url_for("index"))
 
 
@@ -306,4 +346,4 @@ def not_found(_e):
 
 # ------------------------------------------------------------------ #
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=False, host="127.0.0.1", port=5000)
